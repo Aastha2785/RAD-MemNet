@@ -1,0 +1,5 @@
+Comparison,Forest type,Ratio,95% low,95% high
+Recovery below 0.5 vs 0.5 or more,Primary,1.15,1.06,1.26
+Recovery below 0.5 vs 0.5 or more,Regrown,1.09,0.94,1.25
+Severity 0.3 or more vs below 0.3,Primary,1.38,1.28,1.47
+Severity 0.3 or more vs below 0.3,Regrown,1.18,1.04,1.32

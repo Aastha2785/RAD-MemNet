@@ -1,0 +1,17 @@
+# Data and trained models are too large for GitHub
+*.tif
+*.npy
+*.pt
+radmemnet_raw/
+radmemnet_work/
+radmemnet_full/
+radmemnet_out*/
+# Never publish keys or tokens
+.env
+kaggle.json
+access_token
+*credentials*.json
+# Temporary files
+__pycache__/
+.ipynb_checkpoints/
+~$*

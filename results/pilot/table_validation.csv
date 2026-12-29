@@ -1,0 +1,7 @@
+Model,PR-AUC,Precision,Recall,F1
+M1 Distance,0.038,0.043,0.319,0.076
+M2 XGBoost,0.077,0.118,0.179,0.142
+M3 ConvLSTM,0.069,0.110,0.204,0.143
+M4 ConvLSTM + recovery inputs,0.069,0.095,0.245,0.137
+M5 RAD-MemNet without recovery gate,0.072,0.113,0.205,0.146
+M6 RAD-MemNet,0.082,0.126,0.231,0.163

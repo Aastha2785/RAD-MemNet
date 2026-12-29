@@ -1,0 +1,5 @@
+Comparison,Question,PR-AUC difference,95% low,95% high,Supported
+M4 - M3,H1: recovery information helps,-0.0006,-0.0102,0.0094,No
+M6 - M4,H2: memory mechanism helps,0.0133,0.0031,0.0255,Yes
+M6 - M5,Recovery gate helps,0.0107,-0.0018,0.0234,No
+M4 - M2,Deep learning beats XGBoost,-0.0078,-0.0223,0.0078,No
