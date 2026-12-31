@@ -1,0 +1,7 @@
+Model,All forest,Without newly disturbed forest,Change (%)
+M1 Distance,0.053 ± 0.010,0.051 ± 0.010,3.900 ± 0.824
+M2 XGBoost,0.082 ± 0.015,0.071 ± 0.014,15.493 ± 1.566
+M3 ConvLSTM,0.068 ± 0.021,0.061 ± 0.018,11.346 ± 2.447
+M4 ConvLSTM + recovery inputs,0.068 ± 0.024,0.061 ± 0.021,10.269 ± 2.015
+M5 RAD-MemNet without recovery gate,0.066 ± 0.019,0.060 ± 0.016,10.064 ± 3.162
+M6 RAD-MemNet,0.064 ± 0.020,0.059 ± 0.017,9.737 ± 3.277

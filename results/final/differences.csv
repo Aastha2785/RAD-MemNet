@@ -1,0 +1,5 @@
+Comparison,Question,PR-AUC difference,95% low,95% high,Areas won,Supported
+M6 - M4,MAIN: the memory mechanism helps,-0.0028,-0.0051,-0.0008,2 of 5,No
+M4 - M3,Recovery information helps,0.0003,-0.0013,0.002,3 of 5,No
+M6 - M5,The recovery gate helps,-0.0014,-0.0027,-0.0001,1 of 5,No
+M6 - M2,RAD-MemNet beats XGBoost,-0.0123,-0.0167,-0.0079,0 of 5,No

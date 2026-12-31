@@ -1,0 +1,7 @@
+Model,"Disturbed, never cleared",Regrown,Undisturbed
+M2 XGBoost,0.078 ± 0.014,0.104 ± 0.025,0.051 ± 0.012
+M3 ConvLSTM,0.081 ± 0.020,0.089 ± 0.027,0.049 ± 0.017
+M4 ConvLSTM + recovery inputs,0.082 ± 0.026,0.093 ± 0.034,0.049 ± 0.019
+M5 RAD-MemNet without recovery gate,0.078 ± 0.022,0.091 ± 0.030,0.046 ± 0.013
+M6 RAD-MemNet,0.076 ± 0.021,0.088 ± 0.030,0.046 ± 0.014
+Share cleared,0.048 ± 0.011,0.059 ± 0.013,0.019 ± 0.009
