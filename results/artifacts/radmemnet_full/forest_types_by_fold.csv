@@ -1,0 +1,91 @@
+Model,Type,Fold,v
+Share cleared,Undisturbed,0,0.023451623456377853
+M2 XGBoost,Undisturbed,0,0.05665919830474943
+M3 ConvLSTM,Undisturbed,0,0.05969894458643707
+M4 ConvLSTM + recovery inputs,Undisturbed,0,0.06193657199108769
+M5 RAD-MemNet without recovery gate,Undisturbed,0,0.05437369823780813
+M6 RAD-MemNet,Undisturbed,0,0.054825930404800764
+Share cleared,Undisturbed,1,0.012057860361553445
+M2 XGBoost,Undisturbed,1,0.04633395646034037
+M3 ConvLSTM,Undisturbed,1,0.03321416334362608
+M4 ConvLSTM + recovery inputs,Undisturbed,1,0.02875542636678108
+M5 RAD-MemNet without recovery gate,Undisturbed,1,0.034999167185550434
+M6 RAD-MemNet,Undisturbed,1,0.033920644837390525
+Share cleared,Undisturbed,2,0.032774208768476996
+M2 XGBoost,Undisturbed,2,0.06832095176394738
+M3 ConvLSTM,Undisturbed,2,0.06681320894395218
+M4 ConvLSTM + recovery inputs,Undisturbed,2,0.0694458178401503
+M5 RAD-MemNet without recovery gate,Undisturbed,2,0.060905806127655227
+M6 RAD-MemNet,Undisturbed,2,0.06164363925045626
+Share cleared,Undisturbed,3,0.01508572362445033
+M2 XGBoost,Undisturbed,3,0.04428117810243934
+M3 ConvLSTM,Undisturbed,3,0.05394258503931029
+M4 ConvLSTM + recovery inputs,Undisturbed,3,0.053961225738779546
+M5 RAD-MemNet without recovery gate,Undisturbed,3,0.050511608138572694
+M6 RAD-MemNet,Undisturbed,3,0.0496223794738321
+Share cleared,Undisturbed,4,0.010049336600193545
+M2 XGBoost,Undisturbed,4,0.03945895809358843
+M3 ConvLSTM,Undisturbed,4,0.02889923680121299
+M4 ConvLSTM + recovery inputs,Undisturbed,4,0.0293346849968324
+M5 RAD-MemNet without recovery gate,Undisturbed,4,0.03047769637630105
+M6 RAD-MemNet,Undisturbed,4,0.02923905366670808
+Share cleared,"Disturbed, never cleared",0,0.05026266683653205
+M2 XGBoost,"Disturbed, never cleared",0,0.07431326058513346
+M3 ConvLSTM,"Disturbed, never cleared",0,0.06546235473477173
+M4 ConvLSTM + recovery inputs,"Disturbed, never cleared",0,0.07047273182388236
+M5 RAD-MemNet without recovery gate,"Disturbed, never cleared",0,0.059345121846179426
+M6 RAD-MemNet,"Disturbed, never cleared",0,0.059219734866047855
+Share cleared,"Disturbed, never cleared",1,0.04330763689535421
+M2 XGBoost,"Disturbed, never cleared",1,0.07630827195768294
+M3 ConvLSTM,"Disturbed, never cleared",1,0.07989948041547934
+M4 ConvLSTM + recovery inputs,"Disturbed, never cleared",1,0.07249037627749315
+M5 RAD-MemNet without recovery gate,"Disturbed, never cleared",1,0.07850592673447486
+M6 RAD-MemNet,"Disturbed, never cleared",1,0.07537439729813333
+Share cleared,"Disturbed, never cleared",2,0.06600801723014663
+M2 XGBoost,"Disturbed, never cleared",2,0.10159522901891305
+M3 ConvLSTM,"Disturbed, never cleared",2,0.1110227897706595
+M4 ConvLSTM + recovery inputs,"Disturbed, never cleared",2,0.12495036141005053
+M5 RAD-MemNet without recovery gate,"Disturbed, never cleared",2,0.11214974188414856
+M6 RAD-MemNet,"Disturbed, never cleared",2,0.10852211970628156
+Share cleared,"Disturbed, never cleared",3,0.046552321698775115
+M2 XGBoost,"Disturbed, never cleared",3,0.07702370003804275
+M3 ConvLSTM,"Disturbed, never cleared",3,0.08685346785929782
+M4 ConvLSTM + recovery inputs,"Disturbed, never cleared",3,0.086224212909685
+M5 RAD-MemNet without recovery gate,"Disturbed, never cleared",3,0.08365965735788194
+M6 RAD-MemNet,"Disturbed, never cleared",3,0.08116541902333216
+Share cleared,"Disturbed, never cleared",4,0.036111309481301625
+M2 XGBoost,"Disturbed, never cleared",4,0.06269034865320877
+M3 ConvLSTM,"Disturbed, never cleared",4,0.060276136438321505
+M4 ConvLSTM + recovery inputs,"Disturbed, never cleared",4,0.05686898642938785
+M5 RAD-MemNet without recovery gate,"Disturbed, never cleared",4,0.057638412500991394
+M6 RAD-MemNet,"Disturbed, never cleared",4,0.05623286609064111
+Share cleared,Regrown,0,0.05593162835032393
+M2 XGBoost,Regrown,0,0.09056462100616822
+M3 ConvLSTM,Regrown,0,0.07181720371913396
+M4 ConvLSTM + recovery inputs,Regrown,0,0.07370912591599547
+M5 RAD-MemNet without recovery gate,Regrown,0,0.06688605592954598
+M6 RAD-MemNet,Regrown,0,0.06840770365512404
+Share cleared,Regrown,1,0.049376883098777004
+M2 XGBoost,Regrown,1,0.09393031908295699
+M3 ConvLSTM,Regrown,1,0.07150948231547259
+M4 ConvLSTM + recovery inputs,Regrown,1,0.075075511674422
+M5 RAD-MemNet without recovery gate,Regrown,1,0.07697901802682365
+M6 RAD-MemNet,Regrown,1,0.07329653739709012
+Share cleared,Regrown,2,0.08142558385483345
+M2 XGBoost,Regrown,2,0.14541699712726974
+M3 ConvLSTM,Regrown,2,0.13079401400104734
+M4 ConvLSTM + recovery inputs,Regrown,2,0.15187658279059665
+M5 RAD-MemNet without recovery gate,Regrown,2,0.14194922993193052
+M6 RAD-MemNet,Regrown,2,0.1412351432805271
+Share cleared,Regrown,3,0.05945336008024072
+M2 XGBoost,Regrown,3,0.10677777171915502
+M3 ConvLSTM,Regrown,3,0.10136225246902301
+M4 ConvLSTM + recovery inputs,Regrown,3,0.08749211487770919
+M5 RAD-MemNet without recovery gate,Regrown,3,0.0900715860747583
+M6 RAD-MemNet,Regrown,3,0.08381636928709
+Share cleared,Regrown,4,0.05047572116295819
+M2 XGBoost,Regrown,4,0.08384013234470356
+M3 ConvLSTM,Regrown,4,0.07058419421529497
+M4 ConvLSTM + recovery inputs,Regrown,4,0.07477087273500148
+M5 RAD-MemNet without recovery gate,Regrown,4,0.07885314443833191
+M6 RAD-MemNet,Regrown,4,0.07186777616576233
