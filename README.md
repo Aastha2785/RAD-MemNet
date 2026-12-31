@@ -2,7 +2,7 @@
 
 **Recovery-Aware Disturbance Memory Network** for next-year forest clearing forecasting in Rondônia, Brazil.
 
-> The five-fold within-region evaluation is complete. RAD-MemNet did not outperform the XGBoost baseline or the ConvLSTM with recovery inputs. A separate geographic validation is in progress and is not included in the results below.
+> The five-fold within-region evaluation is complete. RAD-MemNet did not outperform the XGBoost baseline or the ConvLSTM with recovery inputs. A separate geographic validation was attempted, but the external raster upload was incomplete; no geographic-transfer results are included.
 
 ## Research question
 
@@ -19,7 +19,7 @@ RAD-MemNet combines a ConvLSTM with a memory that writes disturbance information
 - Predict pixel-level clearing in year *t+1* from observations available through year *t*.
 - Five spatial folds over a roughly 100 × 100 km study area in Rondônia. Main scores exclude pixels newly disturbed in the forecast year, since clearing may already have begun.
 
-The raster data are not stored in this repository. See the notebooks for Earth Engine export and Kaggle workflows.
+The multi-gigabyte raster data are not stored in this repository. The raw raster dataset remains available through the Kaggle dataset referenced in the notebooks. GitHub stores the code, compact result tables, model checkpoints, and figures so the experiment artifacts can be recovered if a local laptop copy is lost.
 
 ## Models
 
@@ -61,6 +61,9 @@ The five-fold standard deviations describe variation across spatial folds. There
 | `src/` | Model and recovery-feature code |
 | `docs/research_plan.md` | Research design, protocol, and interpretation |
 | `results/final/` | Final five-fold summary and fold-level CSV outputs |
+| `results/artifacts/radmemnet_full/` | Archived Kaggle run outputs, trained checkpoints, and figures |
+| `results/artifacts/notebook9f8af39521.log` | Kaggle execution log for the archived run |
+| `notebooks/kaggle_risk_capture/` | Inference-only follow-up for top-5% and top-10% risk capture |
 | `results/data_check/` | Forest-history and clearing analysis |
 | `results/pilot/` | Earlier validation-only pilot results; not final test results |
 

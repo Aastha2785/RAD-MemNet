@@ -1,0 +1,18 @@
+{
+  "id": "pysyntaxxpert/rad-memnet-risk-capture",
+  "title": "RAD-MemNet risk capture",
+  "code_file": "radmemnet-risk-capture.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "pysyntaxxpert/radmemnet-raw",
+    "pysyntaxxpert/rad-memnet-checkpoints"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

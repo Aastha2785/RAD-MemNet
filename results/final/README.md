@@ -16,4 +16,4 @@ These files summarize the locked within-region experiment completed on 29 Decemb
 | `image_quality.csv` | Annual missing-pixel and stable-forest NBR diagnostics |
 | `settings.json` | Recorded training settings and runtime metadata |
 
-The CSV values are reported as exported; no checkpoint weights or raster inputs are included in this folder. External geographic validation is pending and is not represented here.
+The CSV values are reported as exported; raster inputs are not included. The matching checkpoint weights, full run outputs, and figures are archived in [`results/artifacts/radmemnet_full/`](../artifacts/radmemnet_full/). External geographic validation is not represented here because the external raster upload was incomplete.
