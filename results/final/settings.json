@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-29 14:03",
+ "demo": false,
+ "threshold": 0.15,
+ "settings": {
+  "M3": {
+   "lr": 0.0003,
+   "pos_weight": 10.0
+  },
+  "M4": {
+   "lr": 0.0003,
+   "pos_weight": 10.0
+  },
+  "M5": {
+   "lr": 0.0003,
+   "pos_weight": 10.0
+  },
+  "M6": {
+   "lr": 0.0003,
+   "pos_weight": 10.0
+  }
+ },
+ "xgboost": {
+  "max_depth": 6,
+  "learning_rate": 0.1
+ },
+ "rounds": 20,
+ "steps": 300,
+ "batch": 16,
+ "weight_average": 0.999,
+ "gpu": "Tesla T4"
+}

@@ -2,7 +2,7 @@
 
 **Working title:** RAD-MemNet: A Recovery-Aware Disturbance Memory Network for Deforestation Forecasting
 
-**Status:** data downloaded and checked (27 December 2026). No model has been trained on real data yet.
+**Status:** five-fold within-region experiment completed (29 December 2026). External geographic validation is being prepared; its results are not yet available.
 
 ## 1. Summary
 
@@ -13,8 +13,8 @@
 | Study area | About 100 x 100 km in Rondônia, Brazil |
 | Data | Landsat (inputs) and MapBiomas Collection 11 (labels) |
 | Models | Two simple baselines, two ConvLSTM models, one ablation, one proposed model |
-| Metrics | PR-AUC (primary), precision, recall, F1; the same for every model |
-| Key result | M6 (recovery-gated memory) vs M4 (same features as plain inputs) |
+| Metrics | PR-AUC (primary), ROC-AUC, precision, recall, F1, and clearing captured in the top 5% risk area; the same for every model |
+| Key result | M2 XGBoost had the highest mean PR-AUC (0.071 +/- 0.014). M6 scored 0.059 +/- 0.017; M6 did not improve over M4. |
 
 ## 2. Research questions and contributions
 
@@ -25,6 +25,8 @@
 **Hypotheses**
 - **H1:** M4 has a higher PR-AUC than M3.
 - **H2:** M6 has a higher PR-AUC than M4.
+
+**Observed test outcome:** H1 and H2 were not supported. M4 - M3 was 0.0003 PR-AUC (95% block-bootstrap interval -0.0013 to 0.0020); M6 - M4 was -0.0028 (-0.0051 to -0.0008).
 
 **Contributions**
 1. **Method:** a recovery-gated memory for deforestation forecasting. With other gate inputs equal, more recovery always means more forgetting.
@@ -329,7 +331,7 @@ Settings: Adam, learning rate 0.001, no augmentation, patience 6. M3 overfitted 
 
 Pilot only; do not report as the final result. M6's score came from one high round (round 22; the rounds beside it scored 0.068 and 0.055). M4 and M5 had stopped at round 17, so they never reached that round.
 
-### 8.3 Final protocol, locked on 28 December 2026
+### 8.3 Final protocol and completed within-region test
 
 Written before the full training and before any test score was calculated. It replaces the earlier plan of 3 seeds on one split.
 
@@ -338,7 +340,7 @@ Written before the full training and before any test score was calculated. It re
 | Models, inputs, features, loss | As in the pilot; damage threshold stays 0.15 | No change that could favour one model |
 | Areas | 5 folds: 60 blocks train, 20 validate, 20 test. Every block is tested once | Pilot tested one area only |
 | Years | Unchanged: train 2012-2018, validate 2019-2020, test 2021-2023 | Real forecasting |
-| Runs | One run per model and fold. The fold number is the random seed | Spread covers both area and random start |
+| Runs | One run per model and fold; the fold number is the random seed | Fold variation mixes spatial differences and initialization; it is not repeated-seed robustness |
 | Rounds | Exactly 20 for M3-M6, no early stopping | Every model gets the same number |
 | Learning rate | Starts at 0.0003 and falls smoothly to 0 (cosine) | Reduces jumping scores |
 | Final model | Running average of the weights (decay 0.999) after round 20 | No lucky round can be picked |
@@ -350,7 +352,7 @@ Written before the full training and before any test score was calculated. It re
 | Extra check 1 | Score the same models with and without newly disturbed forest | Shows how much clearing already under way inflates scores |
 | Extra check 2 | Repeat the recovery and severity ratios with thresholds 0.10 and 0.20 | Sensitivity only; the models keep 0.15 |
 
-After the test is opened, nothing above may change. Report the result whichever model wins.
+The locked within-region test has now been run. The protocol was not changed to favor a model after seeing the test results. Results and contrasts are reported below, including the outcome that M6 did not outperform M4 or M2.
 
 Design choices were made with the pilot's training and validation areas in 2012-2020. Some of these areas become test areas in other folds, but only for 2021-2023, which were not used for any choice. The one exception to mention: the notebook displayed the total share of forest cleared in 2021 (2.53%) and its map as an image check.
 
@@ -375,25 +377,42 @@ The same metrics, pixels and years are used for **every model**.
 
 **Table A: main results**
 
-| Model | PR-AUC | Precision | Recall | F1 |
-|---|---|---|---|---|
-| M1 Distance | | | | |
-| M2 XGBoost | | | | |
-| M3 ConvLSTM | | | | |
-| M4 ConvLSTM + recovery inputs | | | | |
-| M5 RAD-MemNet without recovery gate | | | | |
-| **M6 RAD-MemNet** | | | | |
+| Model | PR-AUC | ROC-AUC | Precision | Recall | F1 | Clearing found in riskiest 5% |
+|---|---:|---:|---:|---:|---:|---:|
+| M1 Distance | 0.051 +/- 0.010 | 0.709 +/- 0.053 | 0.056 +/- 0.013 | 0.496 +/- 0.075 | 0.099 +/- 0.018 | 0.128 +/- 0.023 |
+| M2 XGBoost | **0.071 +/- 0.014** | **0.744 +/- 0.052** | **0.100 +/- 0.026** | 0.177 +/- 0.045 | **0.122 +/- 0.008** | **0.197 +/- 0.038** |
+| M3 ConvLSTM | 0.061 +/- 0.018 | 0.717 +/- 0.049 | 0.089 +/- 0.030 | 0.160 +/- 0.048 | 0.108 +/- 0.018 | 0.172 +/- 0.032 |
+| M4 ConvLSTM + recovery inputs | 0.061 +/- 0.021 | 0.720 +/- 0.043 | 0.088 +/- 0.037 | 0.162 +/- 0.050 | 0.103 +/- 0.016 | 0.168 +/- 0.020 |
+| M5 RAD-MemNet without recovery gate | 0.060 +/- 0.016 | 0.720 +/- 0.055 | 0.085 +/- 0.025 | 0.152 +/- 0.033 | 0.106 +/- 0.017 | 0.172 +/- 0.034 |
+| **M6 RAD-MemNet** | 0.059 +/- 0.017 | 0.713 +/- 0.051 | 0.081 +/- 0.023 | 0.146 +/- 0.040 | 0.101 +/- 0.020 | 0.163 +/- 0.030 |
+
+Values are mean +/- standard deviation over five spatial folds. The main evaluation excludes forest newly disturbed in the forecast year. Full tables and fold-level results are in [`results/final/`](../results/final/).
+
+**Primary and secondary PR-AUC contrasts**
+
+| Comparison | Difference | 95% block-bootstrap interval | Folds won | Interpretation |
+|---|---:|---:|---:|---|
+| M6 - M4 (primary) | -0.0028 | -0.0051 to -0.0008 | 2/5 | Recovery-gated memory did not improve over recovery inputs; the observed difference favors M4 |
+| M4 - M3 | 0.0003 | -0.0013 to 0.0020 | 3/5 | No clear evidence that adding recovery inputs improved PR-AUC |
+| M6 - M5 | -0.0014 | -0.0027 to -0.0001 | 1/5 | The recovery-conditioned gate did not improve over the ungated memory |
+| M6 - M2 | -0.0123 | -0.0167 to -0.0079 | 0/5 | M6 underperformed XGBoost on this evaluation |
+
+The pre-registered improvement hypotheses were not supported. The intervals were not adjusted for multiple comparisons, as specified in the locked protocol. The block-bootstrap interval is an approximate interval based on binned PR-AUC scores; interpret it with that limitation.
 
 **Table B: PR-AUC by forest group**
 
-| Model | Undisturbed | Disturbed, never cleared | Regrown |
-|---|---|---|---|
-| Share of pixels cleared | | | |
-| M3 | | | |
-| M4 | | | |
-| M6 | | | |
+| Model | Disturbed, never cleared | Regrown | Undisturbed |
+|---|---:|---:|---:|
+| Share of pixels cleared | 0.048 +/- 0.011 | 0.059 +/- 0.013 | 0.019 +/- 0.009 |
+| M2 XGBoost | 0.078 +/- 0.014 | 0.104 +/- 0.025 | 0.051 +/- 0.012 |
+| M3 ConvLSTM | 0.081 +/- 0.020 | 0.089 +/- 0.027 | 0.049 +/- 0.017 |
+| M4 ConvLSTM + recovery inputs | 0.082 +/- 0.026 | 0.093 +/- 0.034 | 0.049 +/- 0.019 |
+| M5 RAD-MemNet without recovery gate | 0.078 +/- 0.022 | 0.091 +/- 0.030 | 0.046 +/- 0.013 |
+| M6 RAD-MemNet | 0.076 +/- 0.021 | 0.088 +/- 0.030 | 0.046 +/- 0.014 |
 
 Compare models down a column, not across. PR-AUC depends on how common clearing is, and that differs between groups.
+
+**Newly disturbed pixels.** Mean PR-AUC with all forest versus after excluding newly disturbed forest was 0.082 +/- 0.015 versus 0.071 +/- 0.014 for M2, and 0.064 +/- 0.020 versus 0.059 +/- 0.017 for M6. The full comparison for all models is in [`results/final/table_c.csv`](../results/final/table_c.csv). This sensitivity check shows that the evaluation subset changes the scores; it does not establish that the excluded pixels were already certain to clear.
 
 ## 10. Work plan
 
@@ -402,10 +421,11 @@ Compare models down a column, not across. PR-AUC depends on how common clearing 
 | 1 | Search Scopus or Web of Science | No paper has the same mechanism and task |
 | 2 | Build the dataset | Images, features and labels look correct on maps |
 | 3 | Data check (Section 5.1) | **Done:** modest recovery signal, stronger severity signal |
-| 4 | Pilot: M1, M3, M4 and M6 with 1 seed, scored on validation data | M3 beats M1 |
-| 5 | Tune and train all models on 5 folds | All settings are fixed |
-| 6 | Run the test set once | Tables A and B are complete |
-| 7 | Write and check the paper | - |
+| 4 | Pilot experiments on validation data | **Done:** pilot results retained separately and not used as final test results |
+| 5 | Train all six models on five spatial folds with the locked settings | **Done** |
+| 6 | Evaluate the within-region held-out test and report all model outcomes | **Done:** M2 led on mean PR-AUC; the RAD-MemNet improvement hypotheses were not supported |
+| 7 | Run external geographic validation on a separate tile | In progress; no external result is available yet |
+| 8 | Write and check the paper, including limitations and negative findings | Next |
 
 **If results are not as hoped**
 
@@ -461,6 +481,6 @@ M6 may not beat M4. In Kratzert et al. (2019), an LSTM with plain static inputs 
 
 ## 13. Experiment log
 
-| Date | Model | Seed | Settings changed | Validation PR-AUC | Notes |
-|---|---|---|---|---|---|
-| | | | | | |
+| Date | Experiment | Protocol | Result files | Notes |
+|---|---|---|---|---|
+| 2026-12-29 | M1-M6 within-region test | Five spatial folds; one fit per model per fold; locked settings | `results/final/` | M2 led on mean PR-AUC; neither recovery-information nor recovery-gate improvement hypothesis was supported. External geographic validation remains pending. |

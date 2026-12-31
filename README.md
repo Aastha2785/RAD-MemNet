@@ -1,71 +1,81 @@
 # RAD-MemNet
 
-**Recovery-Aware Disturbance Memory Network** for next-year deforestation forecasting in Rondônia, Brazil.
+**Recovery-Aware Disturbance Memory Network** for next-year forest clearing forecasting in Rondônia, Brazil.
 
-> Work in progress. The final test results are not available yet.
+> The five-fold within-region evaluation is complete. RAD-MemNet did not outperform the XGBoost baseline or the ConvLSTM with recovery inputs. A separate geographic validation is in progress and is not included in the results below.
 
-## Idea
+## Research question
 
-Two forests can look alike today but have different histories. One may have recovered from past damage, while the other has not. RAD-MemNet combines a ConvLSTM with a memory that **stores forest disturbance** and **forgets it in proportion to observed recovery**.
+Can a recovery-aware disturbance memory improve next-year forest-clearing forecasts beyond ordinary spatiotemporal inputs and recovery features supplied as input channels?
+
+RAD-MemNet combines a ConvLSTM with a memory that writes disturbance information and uses observed spectral recovery to regulate forgetting. This study evaluates that hypothesis; it does not assume the proposed model will win.
 
 ![RAD-MemNet architecture](docs/architecture.png)
 
-## Research questions
+## Data and task
 
-1. Does disturbance and recovery history improve next-year forecasts beyond satellite images and past clearing?
-2. Does a recovery-controlled memory use this history better than plain input channels?
+- Landsat Collection 2 surface reflectance and NBR time series, 1990–2022.
+- MapBiomas Collection 11 land-cover and deforestation/secondary-vegetation products.
+- Predict pixel-level clearing in year *t+1* from observations available through year *t*.
+- Five spatial folds over a roughly 100 × 100 km study area in Rondônia. Main scores exclude pixels newly disturbed in the forecast year, since clearing may already have begun.
 
-## Data
-
-| Source | Use |
-|---|---|
-| Landsat Collection 2 surface reflectance, 1990-2022 | Yearly images and history features |
-| MapBiomas Collection 11 | Forest mask, clearing labels, distance to cleared land |
-
-The images are not stored here because of their size. `notebooks/01_data_and_pilot.ipynb` downloads them through Google Earth Engine; set `EE_PROJECT` to your own project.
+The raster data are not stored in this repository. See the notebooks for Earth Engine export and Kaggle workflows.
 
 ## Models
 
-| ID | Model |
-|---|---|
-| M1 | Distance to cleared land |
-| M2 | XGBoost |
-| M3 | ConvLSTM |
-| M4 | ConvLSTM + history features as inputs (key control) |
-| M5 | RAD-MemNet without the recovery gate |
-| M6 | **RAD-MemNet** (proposed) |
+| ID | Model | Role |
+|---|---|---|
+| M1 | Distance to cleared land | Simple baseline |
+| M2 | XGBoost | Machine-learning baseline |
+| M3 | ConvLSTM | Deep-learning baseline |
+| M4 | ConvLSTM + recovery features as input channels | Main information control |
+| M5 | RAD-MemNet without recovery-conditioned forgetting | Memory ablation |
+| M6 | RAD-MemNet | Proposed model |
 
-All models are scored on the same pixels and years with PR-AUC (main metric), ROC-AUC, precision, recall and F1.
+## Within-region results
 
-## Design
+Mean ± standard deviation across the five spatial folds. PR-AUC is the primary metric. The table uses the main evaluation subset, which excludes newly disturbed forecast-year pixels.
 
-- Target years: training 2012-2018, validation 2019-2020, test 2021-2023
-- Five folds of separate 10 km blocks, so every block is tested once
-- Forest newly disturbed in the forecast year is left out, because its clearing may already have begun
-- The final protocol was fixed before any test score was calculated: see Section 8.3 of [docs/research_plan.md](docs/research_plan.md)
+| Model | PR-AUC | ROC-AUC | Precision | Recall | F1 | Clearing in riskiest 5% |
+|---|---:|---:|---:|---:|---:|---:|
+| M1 Distance | 0.051 ± 0.010 | 0.709 ± 0.053 | 0.056 ± 0.013 | 0.496 ± 0.075 | 0.099 ± 0.018 | 0.128 ± 0.023 |
+| M2 XGBoost | **0.071 ± 0.014** | **0.744 ± 0.052** | **0.100 ± 0.026** | 0.177 ± 0.045 | **0.122 ± 0.008** | **0.197 ± 0.038** |
+| M3 ConvLSTM | 0.061 ± 0.018 | 0.717 ± 0.049 | 0.089 ± 0.030 | 0.160 ± 0.048 | 0.108 ± 0.018 | 0.172 ± 0.032 |
+| M4 ConvLSTM + recovery inputs | 0.061 ± 0.021 | 0.720 ± 0.043 | 0.088 ± 0.037 | 0.162 ± 0.050 | 0.103 ± 0.016 | 0.168 ± 0.020 |
+| M5 RAD-MemNet without recovery gate | 0.060 ± 0.016 | 0.720 ± 0.055 | 0.085 ± 0.025 | 0.152 ± 0.033 | 0.106 ± 0.017 | 0.172 ± 0.034 |
+| M6 RAD-MemNet | 0.059 ± 0.017 | 0.713 ± 0.051 | 0.081 ± 0.023 | 0.146 ± 0.040 | 0.101 ± 0.020 | 0.163 ± 0.030 |
 
-## Repository
+The primary comparison, M6 − M4, was −0.0028 PR-AUC (95% block-bootstrap interval: −0.0051 to −0.0008); M6 won in 2 of 5 folds. The recovery-gated model therefore did not improve over the same recovery information supplied as ordinary inputs. M2 XGBoost had the highest mean PR-AUC. These findings are reported as observed, without selecting a winning seed or changing the test protocol after evaluation.
+
+Newly disturbed pixels affected scores: for M2, PR-AUC was 0.082 ± 0.015 with all forest and 0.071 ± 0.014 after excluding newly disturbed forest; for M6, the corresponding scores were 0.064 ± 0.020 and 0.059 ± 0.017. Full tables, fold-level results, and sensitivity outputs are in [`results/final/`](results/final/).
+
+The five-fold standard deviations describe variation across spatial folds. There was one fit per model per fold, so they do not isolate variation across independent training seeds. The geographic transfer evaluation is not yet complete.
+
+## Repository map
 
 | Path | Content |
 |---|---|
-| `notebooks/01_data_and_pilot.ipynb` | Data download, data checks and pilot |
-| `notebooks/02_move_data_to_kaggle.ipynb` | Copies the images from Google Drive to Kaggle |
-| `notebooks/03_full_training_and_test.ipynb` | Full training and final test |
-| `src/` | Model and feature code with self-tests |
-| `docs/` | Research plan and architecture figure |
-| `results/data_check/` | How forest history relates to clearing |
-| `results/pilot/` | Validation scores of the pilot. **Not final results** |
+| `notebooks/01_data_and_pilot.ipynb` | Data download, checks, and pilot |
+| `notebooks/02_move_data_to_kaggle.ipynb` | Moves the raster data to Kaggle |
+| `notebooks/03_full_training_and_test.ipynb` | Locked five-fold training and within-region evaluation |
+| `src/` | Model and recovery-feature code |
+| `docs/research_plan.md` | Research design, protocol, and interpretation |
+| `results/final/` | Final five-fold summary and fold-level CSV outputs |
+| `results/data_check/` | Forest-history and clearing analysis |
+| `results/pilot/` | Earlier validation-only pilot results; not final test results |
 
-## Try it
+## Reproducibility
 
-```
+Install the listed dependencies and run the small self-checks:
+
+```bash
 pip install -r requirements.txt
 python src/models.py
 python src/recovery_features.py
 ```
 
-To run a notebook without real data, set `DEMO = True`. This uses made-up data and only checks that the code works.
+The full experiment uses Google Earth Engine exports and Kaggle GPU resources. Data access, exact settings, and the locked evaluation protocol are documented in the notebooks and research plan. Do not treat demo-mode outputs as scientific results.
 
 ## Data credits
 
-Landsat images courtesy of the U.S. Geological Survey. Land cover and deforestation maps from the [MapBiomas Project](https://mapbiomas.org), Collection 11, CC BY 4.0.
+Landsat imagery courtesy of the U.S. Geological Survey. Land-cover and deforestation maps are from MapBiomas Collection 11, CC BY 4.0.
