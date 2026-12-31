@@ -1,0 +1,75 @@
+[{"stream_name":"stderr","time":9.059335945,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.059384218,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.059405992,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.059411015,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.677977739,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.678012087,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.678017171,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.678021013,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":20.649139544,"data":"Checkpoint available: M2_fold0.json\n"}
+,{"stream_name":"stdout","time":20.649168222,"data":"Checkpoint available: M2_fold1.json\n"}
+,{"stream_name":"stdout","time":20.851958785,"data":"Checkpoint available: M2_fold2.json\n"}
+,{"stream_name":"stdout","time":20.851988956,"data":"Checkpoint available: M2_fold3.json\n"}
+,{"stream_name":"stdout","time":21.067595541,"data":"Checkpoint available: M2_fold4.json\n"}
+,{"stream_name":"stdout","time":21.067652677,"data":"Checkpoint available: M3_fold0.pt\n"}
+,{"stream_name":"stdout","time":21.067658859,"data":"Checkpoint available: M3_fold1.pt\n"}
+,{"stream_name":"stdout","time":21.067663709,"data":"Checkpoint available: M3_fold2.pt\n"}
+,{"stream_name":"stdout","time":21.30167951,"data":"Checkpoint available: M3_fold3.pt\n"}
+,{"stream_name":"stdout","time":21.301723532,"data":"Checkpoint available: M3_fold4.pt\n"}
+,{"stream_name":"stdout","time":21.301728804,"data":"Checkpoint available: M4_fold0.pt\n"}
+,{"stream_name":"stdout","time":21.550588936,"data":"Checkpoint available: M4_fold1.pt\n"}
+,{"stream_name":"stdout","time":21.550617203,"data":"Checkpoint available: M4_fold2.pt\n"}
+,{"stream_name":"stdout","time":21.5506219,"data":"Checkpoint available: M4_fold3.pt\n"}
+,{"stream_name":"stdout","time":21.771372703,"data":"Checkpoint available: M4_fold4.pt\n"}
+,{"stream_name":"stdout","time":21.771400548,"data":"Checkpoint available: M5_fold0.pt\n"}
+,{"stream_name":"stdout","time":21.771405199,"data":"Checkpoint available: M5_fold1.pt\n"}
+,{"stream_name":"stdout","time":22.050529798,"data":"Checkpoint available: M5_fold2.pt\n"}
+,{"stream_name":"stdout","time":22.050559282,"data":"Checkpoint available: M5_fold3.pt\n"}
+,{"stream_name":"stdout","time":22.050564724,"data":"Checkpoint available: M5_fold4.pt\n"}
+,{"stream_name":"stdout","time":22.277486813,"data":"Checkpoint available: M6_fold0.pt\n"}
+,{"stream_name":"stdout","time":22.277518765,"data":"Checkpoint available: M6_fold1.pt\n"}
+,{"stream_name":"stdout","time":22.27752354,"data":"Checkpoint available: M6_fold2.pt\n"}
+,{"stream_name":"stdout","time":22.659589747,"data":"Checkpoint available: M6_fold3.pt\n"}
+,{"stream_name":"stdout","time":22.659621139,"data":"Checkpoint available: M6_fold4.pt\n"}
+,{"stream_name":"stdout","time":23.094687029,"data":"Device: cuda | Demo data: False | Data folder: /kaggle/input/datasets/pysyntaxxpert/radmemnet-raw\n"}
+,{"stream_name":"stdout","time":23.142692019,"data":"Feature checks passed\n"}
+,{"stream_name":"stdout","time":33.315465898,"data":"Missing pixels: 0.0%\n"}
+,{"stream_name":"stdout","time":33.315534061,"data":"Forest: 32.3%\n"}
+,{"stream_name":"stdout","time":33.315540836,"data":"Forest cleared in 2021: 2.53%\n"}
+,{"stream_name":"stdout","time":213.701041246,"data":"NBR values still missing after filling: 0.925% (only years before a pixel's first clear image)\n"}
+,{"stream_name":"stdout","time":269.21279214,"data":"2011: left out 2.25% of forest as newly disturbed\n"}
+,{"stream_name":"stdout","time":269.212830382,"data":"2012: left out 1.45% of forest as newly disturbed\n"}
+,{"stream_name":"stdout","time":269.212836918,"data":"2013: left out 0.63% of forest as newly disturbed\n"}
+,{"stream_name":"stdout","time":269.212842277,"data":"2014: left out 0.56% of forest as newly disturbed\n"}
+,{"stream_name":"stdout","time":269.404038472,"data":"2015: left out 1.22% of forest as newly disturbed\n"}
+,{"stream_name":"stdout","time":269.404100817,"data":"2016: left out 1.70% of forest as newly disturbed\n"}
+,{"stream_name":"stdout","time":269.404109325,"data":"2017: left out 1.31% of forest as newly disturbed\n"}
+,{"stream_name":"stdout","time":269.706962588,"data":"Regrown forest in 2017: 9.1% of forest, median 0.06 km from cleared land\n"}
+,{"stream_name":"stdout","time":269.706999576,"data":"base (21, 9, 3330, 3330) | recovery (21, 5, 3330, 3330)\n"}
+,{"stream_name":"stdout","time":270.527596868,"data":"Change in stable-forest NBR, 2013-2017 compared with 2007-2011: +0.008\n"}
+,{"stream_name":"stdout","time":278.405465927,"data":"M3 154,065 parameters\n"}
+,{"stream_name":"stdout","time":278.989567559,"data":"M4 152,113 parameters\n"}
+,{"stream_name":"stdout","time":279.562802881,"data":"M5 151,009 parameters\n"}
+,{"stream_name":"stdout","time":280.032466936,"data":"M6 151,009 parameters\n"}
+,{"stream_name":"stdout","time":280.032503925,"data":"Memory, no recovery : [0.0, 0.0, 0.0, 0.018, 0.018, 0.018, 0.018, 0.018, 0.018, 0.018]\n"}
+,{"stream_name":"stdout","time":280.032510496,"data":"Memory, recovering  : [0.0, 0.0, 0.0, 0.018, 0.016, 0.012, 0.008, 0.004, 0.002, 0.001]\n"}
+,{"stream_name":"stdout","time":280.032516236,"data":"All checks passed\n"}
+,{"stream_name":"stdout","time":280.185630402,"data":"All 25 existing checkpoints found. Training is disabled.\n"}
+,{"stream_name":"stdout","time":476.250176758,"data":"Validation results, folds [0, 1, 2, 3, 4]. For checking only; the paper reports the test results.\n"}
+,{"stream_name":"stdout","time":757.774255272,"data":"Forest cleared next year: 2.57%. Random guessing would score a PR-AUC of about 0.026.\n"}
+,{"stream_name":"stdout","time":757.774306531,"data":"TABLE A: test results, mean ± standard deviation over 5 areas\n"}
+,{"stream_name":"stdout","time":802.712936856,"data":"Newly disturbed forest was 0.8% of the test forest and held 4.7% of its clearing.\n"}
+,{"stream_name":"stderr","time":812.055325577,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":812.055360399,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":812.231403133,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":812.231430329,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":813.058107124,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":813.173530379,"data":"[NbConvertApp] Writing 1382143 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":815.873013098,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":816.743513089,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":816.74354522,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":816.744193758,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":816.744445439,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":816.74467628,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":816.745013232,"data":"[NbConvertApp] Writing 586810 bytes to __results__.html\n"}
+]
